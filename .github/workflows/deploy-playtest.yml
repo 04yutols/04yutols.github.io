@@ -1,0 +1,53 @@
+name: Deploy playtest build
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "necromance-brave no build ref"
+        default: "main"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout game source
+        uses: actions/checkout@v4
+        with:
+          repository: 04yutols/necromance-brave
+          ref: ${{ inputs.ref }}
+          path: src
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build
+        working-directory: src
+        run: |
+          npm ci
+          npm run build
+
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Publish dist to site root
+        run: |
+          rsync -a --delete --exclude '.git' --exclude '.github' src/packages/ui-client/dist/ site/
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Update playtest build"
+            git push
+          fi

@@ -1,0 +1,67 @@
+import"./modulepreload-polyfill-P2Xu9kJm.js";import{Dt as e,Tt as t,i as n,l as r,o as i,r as a,s as o}from"./dist-B5Ld89Uz.js";import{Ja as s,Ka as c,Xa as l,Ya as u,Za as d,io as f,oo as p,qa as m,za as h}from"./dist-BsEbspv6.js";import{n as g}from"./UIPrimitives-Aur4kFkU.js";/* empty css                 */import{d as _,k as v,r as y,z as b}from"./final-vfx-CutVkYte.js";import"./display-DIRDuFU4.js";/* empty css                             */var x=[`WARRIOR`,`MAGE`,`WARDEN`],S=[`BREAKER_KNIGHT`,`SOUL_MARSHAL`,`WEDGE`,`HEALER`],C=[`RIFT_KNIGHT`,`GHOST_GENERAL`,`TIME_WARDEN`,`SANCTUARY`,`SOUL_MASTER`,`OATH_HERO`],ee=[`RIFT_SAINT`,`NETHER_GRAND_GENERAL`,`CHRONO_SEVERER`,`SANCTUARY_GUARDIAN`,`OATH_CHAMPION`,`SOUL_ARMY_COMMANDER`],w=`necromance-demon-form-trial-v1`,T=`DEMON_TRIAL_UI`,E=280,D=document.querySelector(`#nb-opening`);D.classList.add(`nb-zero-base-root`);var O=new b,k,A={},j=``,M=new Map,N=!1,P,F=``,I=!1;function L(e,t){let n=(e.receipts.byProducer[T]?.highWater??0)+1;return{producerId:T,actionSeq:n,commandId:`${T}_${n}`,expectedRevision:e.revision,operation:t}}function R(){let e=new URLSearchParams(window.location.search).get(`candidate`)?.trim(),t=e?.toUpperCase();if(t===`P0`||e===`NB-SUPPLY-CONTACT-1.70.0`)return m;if(t===`A`||t===`B`||t===`C`)return l[t];if(t===`B_FIX`)return u;if(t===`STAGE2`||t===`STAGE2_BASE`)return d.base;if(t===`ALL13`||t===`PR_C`||e===`NB-SUPPLY-CONTACT-1.83.0`)return c;if(t===`ALL19`||t===`FOURTH`||t===`FOURTH_JOBS`||e===`NB-SUPPLY-CONTACT-1.155.0`)return s;let n=e?.toLowerCase();return n&&Object.hasOwn(d,n)?d[n]:c}function z(e){return p(e)?t:f(e)?[...x,...S,...C]:S}function B(e,t=1){let n=R(),i=z(n),a=r({worldId:f(n)?`DEMON_FORM_TRIAL_PRC`:`DEMON_FORM_TRIAL_P0`,seed:20261225,rulesetVersion:n,purpose:`DEMON_FORM_TRIAL`});e&&i.includes(e)&&e!==a.progression.jobs?.current&&(a=o(a,L(a,{kind:`JOB_CHANGE`,jobId:e})).save);let s=a.ownership.ownedIds.slice(0,Math.max(0,Math.min(t,a.ownership.ownedIds.length)));return s.length!==a.ownership.deployedIds.length&&(a=o(a,L(a,{kind:`PREPARE`,deployedIds:s,core:a.progression.core})).save),a}function V(){return!!(k.combat&&k.combat.phase!==`SETTLED`)}function H(){try{localStorage.setItem(w,n(k))}catch{}}function U(){if(window.clearTimeout(P),N||O.cinematicLocked||document.hidden||k.combat?.phase!==`AUTO_PENDING`)return;let e=k.revision,t=()=>{if(!N&&!O.cinematicLocked&&!document.hidden&&k.revision===e&&k.combat?.phase===`AUTO_PENDING`){let e=O.hitEffectRemaining;e>0?P=window.setTimeout(t,e):J({kind:`ADVANCE`})}};P=window.setTimeout(t,E)}function W(e,t){let n=new Set(t);for(let t of Array.from(D.querySelectorAll(`[data-arena-target]`))){let r=t.dataset.arenaTarget??``;t.hidden=!n.has(r),t.setAttribute(`aria-pressed`,String(!!(e&&r===e)))}}function G(e,t=!1){let n=D.querySelector(`[data-live-battle]`),r=n?.querySelector(`[data-battle-inputs]`),i=n?.querySelector(`[data-battle-sheet-host]`);if(!n||!r||!V())return;let a=(i??r).querySelector(`.nc-battle-sheet-body`)?.scrollTop??0,o=_(k,A,I,O,!0);M=o.commands;let s=n.querySelector(`.nb-order`);s&&(s.outerHTML=o.timelineHtml),i&&(i.innerHTML=o.sheetHtml),r.innerHTML=o.controlsHtml,n.dataset.battleSheetOpen=String(o.sheetOpen),W(o.highlightedTarget,o.targetCandidates);let c=(i??r).querySelector(`.nc-battle-sheet-body`);c&&!t&&(c.scrollTop=a),e&&n.querySelector(e)?.focus({preventScroll:!0})}function K(){A=Object.fromEntries(Object.entries(A).filter(([e])=>e===`battleDirective`||e.startsWith(`directiveAbility-`)||e.startsWith(`directiveTarget-`))),G(j||`[data-battle-panel="skills"]`,!0),j=``}function te(){let t=k.progression.jobs.current,n=f(k.rules.rulesetVersion),r=p(k.rules.rulesetVersion),a=i(k,k.identity.protagonistId),o=k.inventory.resourcesByOwner[k.identity.protagonistId],s=k.ownership.deployedIds.length,c=k.ownership.ownedIds.length,l=h(k.rules.rulesetVersion,t),u=k.combat,d=u?.phase===`SETTLED`?u.outcome===`VICTORY`?`勝利しました。拠点へ戻れます。`:u.outcome===`DEFEAT`?`敗北しました。拠点へ戻れます。`:`撤退しました。拠点へ戻れます。`:``,m=n=>`<button type="button" class="nc-battle-btn ${t===n?`nc-battle-btn-demon`:`nc-battle-btn-soft`} nc-ink-frame" data-trial-job="${n}" data-job-tier="${e[n].tier}" ${t===n?`data-demon-ready="true" aria-pressed="true"`:`aria-pressed="false"`}${u?` disabled`:``}>${g(e[n].label)}</button>`,_=n?`<p style="margin:4px 0 4px; font-size:0.74rem; color:#bfb39a;">1次職（3職）</p>
+        <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:5px;" role="group" aria-label="1次職の切替">
+          ${x.map(m).join(``)}
+        </div>
+        <p style="margin:6px 0 4px; font-size:0.74rem; color:#bfb39a;">2次職（4職）</p>
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:5px;" role="group" aria-label="2次職の切替">
+          ${S.map(m).join(``)}
+        </div>
+        <p style="margin:6px 0 4px; font-size:0.74rem; color:#bfb39a;">3次職（6職）</p>
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:5px;" role="group" aria-label="3次職の切替">
+          ${C.map(m).join(``)}
+        </div>
+        ${r?`<p style="margin:6px 0 4px; font-size:0.74rem; color:#bfb39a;">4次職（6職）</p>
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:5px;" role="group" aria-label="4次職の切替">
+          ${ee.map(m).join(``)}
+        </div>`:``}`:`<div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px;" role="group" aria-label="2次職の切替">
+          ${S.map(m).join(``)}
+        </div>`;return`<header class="nb-frame-header nc-battle-header">
+    <div class="nc-battle-header-title">
+      <small>${r?`4次職 仮数値試遊版`:n?`PR C 仮数値試遊版`:`P0 試遊版`} (${g(k.rules.rulesetVersion)})</small>
+      <h1 tabindex="-1">${r?`魔神化・全19職専用技 試遊`:n?`魔神化・全13職専用技 試遊`:`魔神化・4職専用技 試遊`}</h1>
+    </div>
+    <button type="button" class="nc-session-button" data-trial-reset>初期化</button>
+  </header>
+  <div data-opening-stage class="nb-zero-stage-container">
+    <main class="no-stage" style="padding:10px 12px; display:grid; gap:10px; overflow-y:auto;">
+      ${u?.phase===`SETTLED`?`<section class="nc-ink-frame" style="padding:10px; background:#231b2d; border:1px solid #b77cf2;">
+        <p role="status" data-trial-settled style="margin:0 0 8px;">${g(d)}</p>
+        <button type="button" class="nc-battle-btn nc-battle-btn-main nc-ink-frame" data-trial-return style="width:100%;">拠点へ戻る</button>
+      </section>`:``}
+      <section class="nc-ink-frame" style="padding:10px; background:#1b1e22; border:1px solid #6a5a44;">
+        <h2 style="margin:0 0 6px; font-size:0.95rem;">1. 職業を選ぶ（${r?`全19職`:n?`全13職`:`2次職 4職`}）</h2>
+        ${_}
+        <p style="margin:8px 0 4px; font-size:0.8rem; color:#d8cbb0;">Lv.${k.progression.hero.level} · HP ${o.hp}/${a.maxHp} · SP ${o.sp}/${a.maxSp} · 物攻 ${a.patk} / 魔攻 ${a.matk} / 器用 ${a.dex}</p>
+        <ul style="margin:4px 0 0; padding-left:1.1rem; font-size:0.78rem; color:#e6d5f7;" data-trial-job-skills>
+          ${l.map(e=>`<li><strong>${g(e.name)}</strong>（SP ${e.spCost} / 仮数値 provisional）: ${g(e.shortDescription)}</li>`).join(``)}
+        </ul>
+      </section>
+      <section class="nc-ink-frame" style="padding:10px; background:#1b1e22; border:1px solid #6a5a44;">
+        <h2 style="margin:0 0 6px; font-size:0.95rem;">2. 編成（死霊の同行）</h2>
+        <div style="display:flex; gap:6px;" role="group" aria-label="死霊の同行切替">
+          <button type="button" class="nc-battle-btn ${s===1?`nc-battle-btn-main`:`nc-battle-btn-soft`} nc-ink-frame" data-trial-undead="1" aria-pressed="${s===1}"${u?` disabled`:``}>死霊1体</button>
+          ${c>=2?`<button type="button" class="nc-battle-btn ${s===2?`nc-battle-btn-main`:`nc-battle-btn-soft`} nc-ink-frame" data-trial-undead="2" aria-pressed="${s===2}"${u?` disabled`:``}>死霊2体</button>`:``}
+          ${c>=3?`<button type="button" class="nc-battle-btn ${s===3?`nc-battle-btn-main`:`nc-battle-btn-soft`} nc-ink-frame" data-trial-undead="3" aria-pressed="${s===3}"${u?` disabled`:``}>死霊3体</button>`:``}
+          <button type="button" class="nc-battle-btn ${s===0?`nc-battle-btn-main`:`nc-battle-btn-soft`} nc-ink-frame" data-trial-undead="0" aria-pressed="${s===0}"${u?` disabled`:``}>主人公単独</button>
+        </div>
+      </section>
+      <section class="nc-ink-frame" style="padding:10px; background:#1b1e22; border:1px solid #6a5a44;">
+        <h2 style="margin:0 0 6px; font-size:0.95rem;">3. 試遊戦闘を開始</h2>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="nc-battle-btn nc-battle-btn-demon nc-ink-frame" data-demon-ready="true" data-trial-fight="C"${u?` disabled`:``}>エリアボス戦（予兆あり）</button>
+          <button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-trial-fight="A"${u?` disabled`:``}>哨戒戦</button>
+        </div>
+      </section>
+      ${F?`<p role="status" data-trial-notice style="margin:0; font-size:0.82rem; color:#f2d596;">${g(F)}</p>`:``}
+    </main>
+  </div>
+  <footer class="nb-frame-footer"></footer>`}function q(){if(V()){let t=_(k,A,I,O,!0);M=t.commands;let n=e[k.progression.jobs.current].label,r=f(k.rules.rulesetVersion);p(k.rules.rulesetVersion),D.innerHTML=`<header class="nb-frame-header nc-battle-header">
+      <div class="nc-battle-header-title">
+        <small>${g(n)} · ${r?`PR C試遊`:`P0試遊`}</small>
+        <h1 tabindex="-1">戦闘</h1>
+      </div>
+      <span data-count="${t.count}" hidden></span>
+      <button type="button" class="nc-session-button" data-trial-motion>${O.motion?`演出あり`:`演出なし`}</button>
+    </header>
+    <div data-opening-stage class="nb-zero-stage-container">${t.html}</div>
+    <footer class="nb-frame-footer"></footer>`,W(t.highlightedTarget,t.targetCandidates),O.attachSword(D,k)}else M=new Map,D.innerHTML=te()}function J(e){if(N||O.cinematicLocked)return!1;N=!0,D.setAttribute(`aria-busy`,`true`),window.clearTimeout(P),O.stopSword(),F=``;let t=!1;try{let n=k,r=o(k,L(k,e));k=r.save,O.record(n,k,r.result),t=O.cues.length>0,e.kind===`JOB_TRIAL_BATTLE`||e.kind.startsWith(`ACT`)||e.kind===`FORM_PASS`?(A={},j=``):e.kind===`FORM_ACTIVATE`&&(A=O.willPlayMajor?{}:{battlePanel:`skills`},j=``),I=!1,H()}catch(e){return F=v(e),N=!1,D.removeAttribute(`aria-busy`),q(),U(),!1}N=!1,D.removeAttribute(`aria-busy`),q();let n=()=>{e.kind===`FORM_ACTIVATE`&&V()&&k.combat?.control?.form?.state.kind===`ACTIVE`&&(A={battlePanel:`skills`},G(`.nc-battle-sheet h2`,!0)),U()};return t?(O.play(D,k,O.willPlayMajor?n:void 0),O.willPlayMajor||n()):n(),!0}D.addEventListener(`click`,e=>{let t=e.target instanceof Element?e.target.closest(`button`):null;if(!t||t.disabled||N||O.cinematicLocked)return;if(`trialReset`in t.dataset){localStorage.removeItem(w),k=B(k.progression.jobs?.current,k.ownership.deployedIds.length),A={},O.cues=[],F=`試遊データを初期化しました。`,H(),q();return}if(`trialMotion`in t.dataset){O.set(`motion`,!O.motion),q();return}if(t.dataset.trialJob&&z(k.rules.rulesetVersion).includes(t.dataset.trialJob)){J({kind:`JOB_CHANGE`,jobId:t.dataset.trialJob});return}if(t.dataset.trialUndead!==void 0){let e=Math.max(0,Math.min(Number(t.dataset.trialUndead)||0,k.ownership.ownedIds.length));J({kind:`PREPARE`,deployedIds:k.ownership.ownedIds.slice(0,e),core:k.progression.core});return}if(t.dataset.trialFight){J({kind:`JOB_TRIAL_BATTLE`,encounter:t.dataset.trialFight});return}if(`trialReturn`in t.dataset){J({kind:`JOB_TRIAL_RETURN`});return}let n=M.get(t.dataset.command??``);if(n)J(n);else if(`battleClose`in t.dataset&&V())K();else if(t.dataset.battlePanel&&V()){let{battlePanel:e}=t.dataset,n=`[data-battle-panel="${CSS.escape(e)}"]`;A.battlePanel&&A.battlePanel!==`actions`||(j=n),delete A.battleSkillPicked,A.battlePanel=e,G(e===`actions`?j||`[data-battle-panel="skills"]`:`.nc-battle-sheet h2`,!0)}else if(t.dataset.battleSelectSkill&&V())A.battleSkill=t.dataset.battleSelectSkill,A.battleSkillPicked=`1`,A.battlePanel=`skills`,G(`.nc-battle-sheet h2`,!0);else if(`battleSkillBack`in t.dataset&&V())delete A.battleSkillPicked,A.battlePanel=`skills`,G(`.nc-battle-sheet h2`,!0);else if(t.dataset.battleChooseTarget&&t.dataset.battleTargetKey&&V())A[t.dataset.battleTargetKey]=t.dataset.battleChooseTarget,G();else if(t.dataset.battleInspectActor&&V()){let e=A.battlePanel===`status`;A.battlePanel&&A.battlePanel!==`actions`||(j=`[data-battle-panel="status"]`),delete A.battleSkillPicked,A.battleStatus=t.dataset.battleInspectActor,A.battlePanel=`status`,G(e?void 0:`.nc-battle-sheet h2`,!e)}}),D.addEventListener(`change`,e=>{if(N||O.cinematicLocked||!(e.target instanceof HTMLSelectElement))return;let t=e.target.dataset.select;t&&(t.startsWith(`media-`)?O.set(t.slice(6),e.target.value===`on`):A[t]=e.target.value,V()&&G(`[data-select="${CSS.escape(t)}"]`))}),y(D,()=>({save:k,choice:A,resumed:I,playback:O,automatic:!0,active:!(N||O.cinematicLocked||!V())}));var Y=new URLSearchParams(window.location.search);Y.get(`motion`)===`off`&&O.set(`motion`,!1);var X=Y.get(`job`),Z=Y.get(`undead`),Q=Y.get(`reset`)===`1`||X||Z!==null?null:localStorage.getItem(w),$=R(),ne=z($),re=Z===null?1:Math.max(0,Math.min(2,Number(Z)||0));if(Q)try{let e=a(Q);e.receipts.initial.purpose===`DEMON_FORM_TRIAL`&&e.rules.rulesetVersion===$?(k=e,I=!0):k=B()}catch{k=B()}else k=B(X&&ne.includes(X)?X:`BREAKER_KNIGHT`,re);if(Y.get(`autoStart`)===`1`&&!k.combat){let e=Y.get(`encounter`)===`A`?`A`:`C`;k=o(k,L(k,{kind:`JOB_TRIAL_BATTLE`,encounter:e})).save}H(),Object.defineProperty(window,"__demonFormTrial",{configurable:!0,value:{snapshot:()=>structuredClone(k),cinematicLocked:()=>O.cinematicLocked,lastCues:()=>structuredClone(O.cues)}}),q(),U();
